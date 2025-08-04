@@ -1,6 +1,7 @@
 
 ---
 import {Image} from "astro:assets"
+import "../styles/global.css";
 
 const userEmail = Astro.cookies.get("userEmail")
 ---
@@ -10,7 +11,7 @@ const userEmail = Astro.cookies.get("userEmail")
 >
     <a href="/" class="flex gap-x-4 items-center">
         <Image
-            src="/heartbeat.png"
+            src="/public/image/heartbeat.png"
             alt="rhythm nation logo"
             width={64}
             height={64}

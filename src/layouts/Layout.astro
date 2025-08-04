@@ -1,10 +1,14 @@
 ---
+import Header from '../components/Header.astro';
+import "../styles/global.css";
+
 interface Props {
 	title?: string;
 	description?: string;
+	image?: string;
 }
 
-const { title, description = "yo this is me"} = Astro.props;
+const { title, description = "yo this is me", image ="/image/band.jpg"} = Astro.props;
 
 ---
 
@@ -17,9 +21,11 @@ const { title, description = "yo this is me"} = Astro.props;
 		<meta name="description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<meta property="og:image" content={image} />
 		<title>{title}</title>
 	</head>
 	<body class="min-h-screen">
+		<Header/>
 		<slot />
 	</body>
 </html>
